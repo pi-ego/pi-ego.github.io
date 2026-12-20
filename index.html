@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>π-EGO · Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning</title>
+  <meta name="description" content="π-EGO learns from nine teachers across views, modalities and foundation models. At inference, one encoder uses only first-person RGB video.">
+  <meta name="author" content="Wenhao Chi, Arkaprava Sinha, Dominick Reilly, Hieu Le, Srijan Das">
+  <meta name="citation_title" content="π-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning">
+  <meta name="citation_author" content="Chi, Wenhao">
+  <meta name="citation_author" content="Sinha, Arkaprava">
+  <meta name="citation_author" content="Reilly, Dominick">
+  <meta name="citation_author" content="Le, Hieu">
+  <meta name="citation_author" content="Das, Srijan">
+  <meta name="citation_conference_title" content="International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="π-EGO · ICLR 2027">
+  <meta property="og:description" content="How can a first-person video encoder learn from what its camera cannot see?">
+  <meta property="og:url" content="https://pi-ego.github.io/">
+  <meta property="og:image" content="https://pi-ego.github.io/static/images/social-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="π-EGO, a first-person RGB encoder trained with nine teachers via ProxyDist">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://pi-ego.github.io/">
+  <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/site.css">
+  <script src="static/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#method">Skip to method</a>
+  <header class="hero" id="top">
+    <div class="hero-body container is-max-desktop has-text-centered">
+      <p class="venue">ICLR 2027</p>
+      <h1 class="publication-title">
+        <span class="wordmark"><i>π</i>-EGO</span>
+        <span class="paper-title">Proxies as Mediators for <span class="keep">Poly-Modal-Induced</span> <br>Egocentric Video Representation Learning</span>
+      </h1>
+      <div class="publication-authors">
+        <a href="https://github.com/Wenhao-Chi">Wenhao Chi</a>
+        <a href="https://thearkaprava.github.io/">Arkaprava Sinha</a>
+        <a href="https://dominickrei.github.io/">Dominick Reilly</a>
+        <a href="https://hieulem.github.io/">Hieu Le</a>
+        <a href="https://srijandas07.github.io/">Srijan Das</a>
+      </div>
+      <p class="affiliation">University of North Carolina at Charlotte</p>
+      <nav class="publication-links" aria-label="Research resources">
+        <!-- The paper URL is configured at the top of static/js/site.js. -->
+        <a id="paper-link" class="button is-rounded" role="link" aria-disabled="true" title="Paper link coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l5 5v14.5H5V2zM14 2v6h5M9 12h6M9 16h5"/></svg>
+          Paper
+        </a>
+        <a class="button is-rounded" href="https://github.com/Wenhao-Chi/PI-EGO">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+          Code
+        </a>
+        <a class="button is-rounded" href="https://huggingface.co/ColinChi/PI-EGO/tree/main">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></svg>
+          Models
+        </a>
+        <a class="button is-rounded" href="#bibtex">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5C4 6 2.5 9 2.5 14v4h7v-7H3m18-6c-5 1-6.5 4-6.5 9v4h7v-7H15"/></svg>
+          BibTeX
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <section class="opening" aria-label="Research overview">
+      <p class="lead">A head-mounted camera can capture the hands but miss how the rest of the body moves. We train <strong>π-EGO</strong> with nine teachers across viewpoints, modalities and foundation models. At inference, <strong>one encoder needs only <span class="keep">first-person</span> RGB video.</strong></p>
+      <div class="pair teaser">
+        <figure>
+          <h2>Why direct distillation is hard</h2>
+          <a class="enlarge" href="static/images/direct-distillation.png" aria-label="Enlarge Figure 1, panels a and b">
+            <img src="static/images/direct-distillation.png" width="1184" height="804" alt="Teachers with different representations pull the same student's parameters in conflicting directions.">
+          </a>
+          <figcaption><strong>Direct distillation (a, b).</strong> A skeleton model represents joints, while a depth model represents distances. Matching these feature spaces at once can pull the student in conflicting directions.</figcaption>
+        </figure>
+        <figure>
+          <h2>How proxies bridge the gap</h2>
+          <a class="enlarge" href="static/images/proxy-distillation.png" aria-label="Enlarge Figure 1, panels c and d">
+            <img src="static/images/proxy-distillation.png" width="1184" height="804" alt="Each teacher trains its own proxy. The proxies translate complementary cues into a common egocentric space.">
+          </a>
+          <figcaption><strong>ProxyDist (c, d).</strong> Each teacher first trains its own first-person RGB encoder, called a proxy. The proxies express different cues in a common space, making it easier for one student to learn from them.</figcaption>
+        </figure>
+      </div>
+      <details class="abstract">
+        <summary>Abstract</summary>
+        <p>Egocentric RGB video provides an inherently limited view of human actions, often obscuring body motion and surrounding scene context. Privileged information from complementary modalities, exocentric views, and foundation models can provide richer supervision during training, but is often unavailable or impractical at inference. To this end, we introduce π-EGO, a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators to consolidate knowledge from nine heterogeneous teachers spanning viewpoints, modalities, and foundation model representations.</p>
+        <p>ProxyDist learns representation-specific proxies that translate heterogeneous knowledge into a homogeneous egocentric space rather than directly distilling from incompatible teacher feature spaces. Then, the proxies are merged through a learned convex initialization, followed by Selective Proxy Distillation (SPD), which selectively distills from the most reliable proxies for each training sample. The resultant π-EGO achieves state-of-the-art performance across action recognition, video retrieval, and action segmentation on three challenging ego-exo benchmarks, outperforming direct multi-teacher distillation while requiring only egocentric RGB video and no additional computational overhead at inference.</p>
+      </details>
+    </section>
+
+    <section id="method" class="paper-section">
+      <p class="eyebrow">Figure 2 · How ProxyDist works</p>
+      <h2>Translate first, consolidate second.</h2>
+      <p class="intro">How do nine proxies become one encoder? We learn how much each proxy contributes to the initial model, then choose which proxies teach it on each training clip.</p>
+      <div class="switcher stages" role="group" aria-label="Explore the method" hidden>
+        <button type="button" data-stage="overview" aria-pressed="true">Overview</button>
+        <button type="button" data-stage="learn" aria-pressed="false">1 · Learn</button>
+        <button type="button" data-stage="merge" aria-pressed="false">2 · Merge</button>
+        <button type="button" data-stage="select" aria-pressed="false">3 · Select &amp; distill</button>
+        <button type="button" data-stage="inference" aria-pressed="false">Inference</button>
+      </div>
+      <figure class="method-figure">
+        <a class="enlarge method-frame" href="static/images/proxydist.png" data-view="overview" aria-label="Enlarge the complete ProxyDist diagram">
+          <div class="sheet">
+            <img src="static/images/proxydist.png" width="2400" height="894" alt="Each teacher trains an RGB proxy. Weighted merging initializes π-EGO. Reliable proxies supervise the model on each clip. Only the orange RGB path remains at inference.">
+            <svg viewBox="0 0 1600 596" aria-hidden="true" fill="white" fill-rule="evenodd">
+              <path class="learn" d="M0 0H1600V596H0Z M0 0H686V535H608V552H797V480H930V595H797V572H589V535H0Z"/>
+              <path class="merge" d="M0 0H1600V596H0Z M516 57H749V323H1260V442H749V532H516Z"/>
+              <path class="select" d="M0 0H1600V596H0Z M838 60H1540V301H1260V441H1070V301H838Z"/>
+              <path class="inference" d="M0 0H1600V596H0Z M1083 340H1578V436H1177V577H922V595H797V485H950V547H1151V436H1083Z"/>
+            </svg>
+          </div>
+        </a>
+        <figcaption class="explanation" aria-live="polite" aria-atomic="true">
+          <p id="overview"><strong>Two training stages.</strong> On the left, each teacher trains one proxy. On the right, a weighted merge gives π-EGO its starting parameters. The check marks identify the proxies selected for this clip.</p>
+          <p id="learn"><strong>Level I · Proxy learning.</strong> The skeleton teacher sees body joints. Its proxy sees the synchronized first-person RGB clip and learns to match the teacher’s features while predicting the action. All nine proxies share the student architecture.</p>
+          <p id="merge"><strong>Level II · Proxy merging.</strong> We learn one nonnegative weight per proxy, with all weights summing to one. The weighted average of their parameters initializes π-EGO.</p>
+          <p id="select"><strong>Level II · Selective proxy distillation.</strong> For each clip, we select the top K most confident proxies that predict the correct action. π-EGO learns from their features and class scores. If none is correct, training uses only the ground-truth label.</p>
+          <p id="inference"><strong>First-person RGB only.</strong> Follow the orange path from the RGB clip to π-EGO and its prediction. We remove all teachers and proxies. The encoder also provides features for video retrieval and temporal action segmentation.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="paper-section" id="analysis">
+      <h2>Why does ProxyDist work?</h2>
+      <div class="pair diagnostics">
+        <figure>
+          <h3><span>Fig. 3</span> A smaller representation gap</h3>
+          <a class="enlarge" href="static/images/cka.png" aria-label="Enlarge Figure 3, teacher and proxy CKA">
+            <img src="static/images/cka.png" width="978" height="890" loading="lazy" alt="On EgoExo-Fitness, the proxy pairs above the diagonal show higher linear CKA than teacher pairs below it.">
+          </a>
+          <figcaption>The lower triangle compares <strong>teachers</strong> and the upper triangle compares their <strong>proxies</strong>. Lighter cells indicate higher CKA, showing that the proxies learn more similar representations.</figcaption>
+        </figure>
+        <figure>
+          <h3><span>Fig. 4</span> Fewer gradient conflicts</h3>
+          <a class="enlarge" href="static/images/gradient-conflict.png" aria-label="Enlarge Figure 4, gradient conflict rates">
+            <img src="static/images/gradient-conflict.png" width="1068" height="890" loading="lazy" alt="Gradient conflict rates over 15 epochs for direct multi-teacher distillation, all proxies and selective proxy distillation with top 3 and top 1.">
+          </a>
+          <figcaption>With <strong>selective proxy distillation</strong> (purple and green), the distillation gradient opposes the classification gradient less often than with direct multi-teacher distillation (gray).</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="paper-section" id="results">
+      <div class="section-heading">
+        <h2>Results</h2>
+        <div class="switcher tasks" role="group" aria-label="View results by task" hidden>
+          <button type="button" aria-controls="recognition" aria-pressed="true">Recognition</button>
+          <button type="button" aria-controls="retrieval" aria-pressed="false">Retrieval</button>
+          <button type="button" aria-controls="segmentation" aria-pressed="false">Segmentation</button>
+        </div>
+      </div>
+      <table id="recognition" class="scores">
+        <caption>Action recognition · Top-1 accuracy (%) ↑ · Tables 2 &amp; 3</caption>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EgoExo-Fitness</th><td>80.3</td><td>81.5</td><td>84.7</td></tr>
+          <tr><th scope="row">Assembly101</th><td>47.6</td><td>48.2</td><td>50.7</td></tr>
+          <tr><th scope="row">EgoExo4D</th><td>39.9</td><td>40.6</td><td>41.1</td></tr>
+          <tr><th scope="row">EgoMe</th><td>80.9</td><td>82.2</td><td>84.4</td></tr>
+        </tbody>
+      </table>
+      <table id="retrieval" class="scores">
+        <caption>Video retrieval · mAP / Recall@1 ↑ · Table 4</caption>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">EgoExo-Fitness</th><td>47.4 / 71.2</td><td>48.6 / 72.0</td><td>54.3 / 74.8</td></tr>
+          <tr><th scope="row">Assembly101</th><td>22.6 / 41.0</td><td>22.8 / 41.3</td><td>25.3 / 42.4</td></tr>
+          <tr><th scope="row">EgoExo4D</th><td>16.7 / 32.6</td><td>17.8 / 33.1</td><td>18.2 / 34.0</td></tr>
+        </tbody>
+      </table>
+      <table id="segmentation" class="scores">
+        <caption>Temporal action segmentation · Assembly101 ↑ · Table 5</caption>
+        <thead><tr><th scope="col">Metric</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">F1@10</th><td>16.2</td><td>15.3</td><td>19.6</td></tr>
+          <tr><th scope="row">F1@25</th><td>14.1</td><td>13.2</td><td>16.9</td></tr>
+          <tr><th scope="row">F1@50</th><td>10.4</td><td>9.8</td><td>12.3</td></tr>
+          <tr><th scope="row">Edit</th><td>18.7</td><td>18.4</td><td>19.4</td></tr>
+          <tr><th scope="row">Accuracy</th><td>34.4</td><td>34.2</td><td>34.7</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="paper-section" id="bibtex">
+      <div class="section-heading">
+        <h2>BibTeX</h2>
+        <button type="button" class="copy-bibtex-btn" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2"/></svg>
+          <span class="copy-text" aria-live="polite">Copy BibTeX</span>
+        </button>
+      </div>
+      <pre><code id="bibtex-code">@misc{chi2026piego,
+  title={{$\pi$-EGO}: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning},
+  author={Wenhao Chi and Arkaprava Sinha and Dominick Reilly and Hieu Le and Srijan Das},
+  year={2026},
+  eprint={2606.20559},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2606.20559}
+}
+</code></pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="page-width">
+      <p><a href="mailto:wchi@charlotte.edu">wchi@charlotte.edu</a> <a class="back" href="#top">Back to top ↑</a></p>
+      <p>Adapted from Eliahu Horwitz’s <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, based on <a href="https://nerfies.github.io/">Nerfies</a>. The modified site template is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+  <dialog id="figure-viewer" aria-label="Expanded figure">
+    <form method="dialog">
+      <button type="button" id="zoom" aria-pressed="false">Zoom in</button>
+      <button autofocus aria-label="Close enlarged figure">Close ×</button>
+    </form>
+    <div class="viewport"><img alt=""></div>
+  </dialog>
+</body>
+</html>

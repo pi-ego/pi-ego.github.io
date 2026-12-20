@@ -1,0 +1,24 @@
+Website template
+
+This website adapts the Academic Project Page Template by Eliahu Horwitz
+https://github.com/eliahuhorwitz/Academic-project-page-template
+which in turn adapts the Nerfies project page
+https://nerfies.github.io/
+
+The adapted template, including changes to typography, layout, controls,
+figure presentation and citation copying, is distributed under the
+Creative Commons Attribution-ShareAlike 4.0 International license.
+https://creativecommons.org/licenses/by-sa/4.0/
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.en
+
+Separate materials
+
+The template license does not grant rights to the research paper, its text,
+figures, underlying datasets, models or research implementation. These
+materials remain subject to their respective rights and licenses.
+
+Bulma 0.9.1 by Jeremy Thomas is licensed under MIT.
+See static/css/bulma-LICENSE.txt.
+
+Inter and Source Serif 4 are distributed under the SIL Open Font License 1.1.
+See static/fonts/inter-LICENSE.txt and static/fonts/source-serif-4-LICENSE.txt.
