@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>π-EGO · Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning</title>
-  <meta name="description" content="π-EGO learns from nine teachers across views, modalities and foundation models. At inference, one encoder uses only first-person RGB video.">
+  <meta name="description" content="π-EGO is a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators.">
   <meta name="author" content="Wenhao Chi, Arkaprava Sinha, Dominick Reilly, Hieu Le, Srijan Das">
   <meta name="citation_title" content="π-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning">
   <meta name="citation_author" content="Chi, Wenhao">
@@ -16,12 +16,12 @@
   <meta name="citation_publication_date" content="2027">
   <meta property="og:type" content="article">
   <meta property="og:title" content="π-EGO · ICLR 2027">
-  <meta property="og:description" content="How can a first-person video encoder learn from what its camera cannot see?">
+  <meta property="og:description" content="π-EGO is a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators.">
   <meta property="og:url" content="https://pi-ego.github.io/">
   <meta property="og:image" content="https://pi-ego.github.io/static/images/social-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="π-EGO, a first-person RGB encoder trained with nine teachers via ProxyDist">
+  <meta property="og:image:alt" content="π-EGO at ICLR 2027. Figure 1 compares direct multi-teacher distillation and proxy-mediated learning.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://pi-ego.github.io/">
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
@@ -33,7 +33,6 @@
   <a class="skip" href="#method">Skip to method</a>
   <header class="hero" id="top">
     <div class="hero-body container is-max-desktop has-text-centered">
-      <p class="venue">ICLR 2027</p>
       <h1 class="publication-title">
         <span class="wordmark"><i>π</i>-EGO</span>
         <span class="paper-title">Proxies as Mediators for <span class="keep">Poly-Modal-Induced</span> <br>Egocentric Video Representation Learning</span>
@@ -70,45 +69,45 @@
 
   <main class="page-width">
     <section class="opening" aria-label="Research overview">
-      <p class="lead">A head-mounted camera can capture the hands but miss how the rest of the body moves. We train <strong>π-EGO</strong> with nine teachers across viewpoints, modalities and foundation models. At inference, <strong>one encoder needs only <span class="keep">first-person</span> RGB video.</strong></p>
+      <p class="lead">Egocentric RGB video provides an inherently limited view of human actions, often obscuring body motion and surrounding scene context. We introduce <strong class="keep">π-EGO</strong>, a poly-modal-induced egocentric RGB encoder learned through <strong>ProxyDist</strong>, a multi-teacher distillation framework that uses proxies as mediators to consolidate knowledge from nine heterogeneous teachers. At inference, <span class="keep">π-EGO</span> operates <strong>solely on egocentric RGB</strong>.</p>
       <div class="pair teaser">
         <figure>
-          <h2>Why direct distillation is hard</h2>
+          <h2>Heterogeneous teachers</h2>
           <a class="enlarge" href="static/images/direct-distillation.png" aria-label="Enlarge Figure 1, panels a and b">
-            <img src="static/images/direct-distillation.png" width="1184" height="804" alt="Teachers with different representations pull the same student's parameters in conflicting directions.">
+            <img src="static/images/direct-distillation.png" width="1184" height="804" alt="Four examples from the teacher pool supervise one egocentric RGB student. Red arrows show conflicting gradient directions at the student parameters.">
           </a>
-          <figcaption><strong>Direct distillation (a, b).</strong> A skeleton model represents joints, while a depth model represents distances. Matching these feature spaces at once can pull the student in conflicting directions.</figcaption>
+          <figcaption><strong>(a)</strong> Naive multi-teacher distillation with heterogeneous teachers for learning poly-modal-induced egocentric representations results in <strong>representational gaps</strong> and <strong>conflicting gradients</strong>, as illustrated in <strong>(b)</strong>.</figcaption>
         </figure>
         <figure>
-          <h2>How proxies bridge the gap</h2>
+          <h2>Homogeneous egocentric proxies</h2>
           <a class="enlarge" href="static/images/proxy-distillation.png" aria-label="Enlarge Figure 1, panels c and d">
-            <img src="static/images/proxy-distillation.png" width="1184" height="804" alt="Each teacher trains its own proxy. The proxies translate complementary cues into a common egocentric space.">
+            <img src="static/images/proxy-distillation.png" width="1184" height="804" alt="Each teacher supervises its own egocentric RGB proxy. Black dashed arrows show the shift into a homogeneous egocentric space.">
           </a>
-          <figcaption><strong>ProxyDist (c, d).</strong> Each teacher first trains its own first-person RGB encoder, called a proxy. The proxies express different cues in a common space, making it easier for one student to learn from them.</figcaption>
+          <figcaption><strong>(c)</strong> Our proposed <strong>ProxyDist</strong> framework mitigates these limitations through <strong>proxy-mediated learning</strong> to obtain <span class="keep">π-EGO</span>, as shown in <strong>(d)</strong>. Black dashed arrows illustrate the effects of this framework, shifting teachers into homogeneous proxy space.</figcaption>
         </figure>
       </div>
       <details class="abstract">
         <summary>Abstract</summary>
-        <p>Egocentric RGB video provides an inherently limited view of human actions, often obscuring body motion and surrounding scene context. Privileged information from complementary modalities, exocentric views, and foundation models can provide richer supervision during training, but is often unavailable or impractical at inference. To this end, we introduce π-EGO, a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators to consolidate knowledge from nine heterogeneous teachers spanning viewpoints, modalities, and foundation model representations.</p>
-        <p>ProxyDist learns representation-specific proxies that translate heterogeneous knowledge into a homogeneous egocentric space rather than directly distilling from incompatible teacher feature spaces. Then, the proxies are merged through a learned convex initialization, followed by Selective Proxy Distillation (SPD), which selectively distills from the most reliable proxies for each training sample. The resultant π-EGO achieves state-of-the-art performance across action recognition, video retrieval, and action segmentation on three challenging ego-exo benchmarks, outperforming direct multi-teacher distillation while requiring only egocentric RGB video and no additional computational overhead at inference.</p>
+        <p>Egocentric RGB video provides an inherently limited view of human actions, often obscuring body motion and surrounding scene context. Privileged information from complementary modalities, exocentric views, and foundation models can provide richer supervision during training, but is often unavailable or impractical at inference. To this end, we introduce <span class="keep">π-EGO</span>, a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators to consolidate knowledge from nine heterogeneous teachers spanning viewpoints, modalities, and foundation model representations.</p>
+        <p>ProxyDist learns representation-specific proxies that translate heterogeneous knowledge into a homogeneous egocentric space rather than directly distilling from incompatible teacher feature spaces. Then, the proxies are merged through a learned convex initialization, followed by Selective Proxy Distillation (SPD), which selectively distills from the most reliable proxies for each training sample. The resultant <span class="keep">π-EGO</span> achieves state-of-the-art performance across action recognition, video retrieval, and action segmentation on four challenging ego-exo benchmarks, outperforming direct multi-teacher distillation while requiring only egocentric RGB video and no additional computational overhead at inference.</p>
       </details>
     </section>
 
     <section id="method" class="paper-section">
-      <p class="eyebrow">Figure 2 · How ProxyDist works</p>
+      <p class="eyebrow">Figure 2 · Overview of ProxyDist</p>
       <h2>Translate first, consolidate second.</h2>
-      <p class="intro">How do nine proxies become one encoder? We learn how much each proxy contributes to the initial model, then choose which proxies teach it on each training clip.</p>
+      <p class="intro">Via ProxyDist, we train <span class="keep">π-EGO</span> with nine teachers spanning ego-exo viewpoints, RGB, depth, and skeleton modalities, and four foundation models. We first transfer each teacher into a student-compatible egocentric proxy, and only then consolidate knowledge across the resulting homogeneous proxy space.</p>
       <div class="switcher stages" role="group" aria-label="Explore the method" hidden>
         <button type="button" data-stage="overview" aria-pressed="true">Overview</button>
-        <button type="button" data-stage="learn" aria-pressed="false">1 · Learn</button>
-        <button type="button" data-stage="merge" aria-pressed="false">2 · Merge</button>
-        <button type="button" data-stage="select" aria-pressed="false">3 · Select &amp; distill</button>
+        <button type="button" data-stage="learn" aria-pressed="false">Proxy Learning</button>
+        <button type="button" data-stage="merge" aria-pressed="false">Proxy Merging</button>
+        <button type="button" data-stage="select" aria-pressed="false" aria-label="SPD (Selective Proxy Distillation)">SPD</button>
         <button type="button" data-stage="inference" aria-pressed="false">Inference</button>
       </div>
       <figure class="method-figure">
         <a class="enlarge method-frame" href="static/images/proxydist.png" data-view="overview" aria-label="Enlarge the complete ProxyDist diagram">
           <div class="sheet">
-            <img src="static/images/proxydist.png" width="2400" height="894" alt="Each teacher trains an RGB proxy. Weighted merging initializes π-EGO. Reliable proxies supervise the model on each clip. Only the orange RGB path remains at inference.">
+            <img src="static/images/proxydist.png" width="2400" height="894" alt="Level-I trains one egocentric RGB proxy per teacher. Level-II merges proxy parameters to initialize π-EGO and selects reliable proxies for each sample. The orange arrows trace the egocentric RGB path at inference.">
             <svg viewBox="0 0 1600 596" aria-hidden="true" fill="white" fill-rule="evenodd">
               <path class="learn" d="M0 0H1600V596H0Z M0 0H686V535H608V552H797V480H930V595H797V572H589V535H0Z"/>
               <path class="merge" d="M0 0H1600V596H0Z M516 57H749V323H1260V442H749V532H516Z"/>
@@ -118,31 +117,31 @@
           </div>
         </a>
         <figcaption class="explanation" aria-live="polite" aria-atomic="true">
-          <p id="overview"><strong>Two training stages.</strong> On the left, each teacher trains one proxy. On the right, a weighted merge gives π-EGO its starting parameters. The check marks identify the proxies selected for this clip.</p>
-          <p id="learn"><strong>Level I · Proxy learning.</strong> The skeleton teacher sees body joints. Its proxy sees the synchronized first-person RGB clip and learns to match the teacher’s features while predicting the action. All nine proxies share the student architecture.</p>
-          <p id="merge"><strong>Level II · Proxy merging.</strong> We learn one nonnegative weight per proxy, with all weights summing to one. The weighted average of their parameters initializes π-EGO.</p>
-          <p id="select"><strong>Level II · Selective proxy distillation.</strong> For each clip, we select the top K most confident proxies that predict the correct action. π-EGO learns from their features and class scores. If none is correct, training uses only the ground-truth label.</p>
-          <p id="inference"><strong>First-person RGB only.</strong> Follow the orange path from the RGB clip to π-EGO and its prediction. We remove all teachers and proxies. The encoder also provides features for video retrieval and temporal action segmentation.</p>
+          <p id="overview">In <strong>Level-I (left)</strong>, heterogeneous teachers spanning viewpoints, modalities, and foundation model representations independently supervise egocentric proxy models, converting diverse teacher signals into a homogeneous proxy space. In <strong>Level-II (right)</strong>, the proxy parameters are first merged to initialize <span class="keep">π-EGO</span>, after which Selective Proxy Distillation (SPD) performs sample-wise reliability filtering and distills only from proxies that are correct and confident.</p>
+          <p id="learn"><strong>Level-I · Proxy Learning.</strong> Each proxy takes egocentric RGB as input, shares the architecture of the final student, and is independently distilled from one teacher. We adopt feature-level distillation throughout the entirety of this stage.</p>
+          <p id="merge"><strong>Level-II · Proxy Merging.</strong> We learn a convex combination of proxy parameters to initialize <span class="keep">π-EGO</span> from their collective knowledge. We solve for merging coefficients that minimize the action classification loss over the training set.</p>
+          <p id="select"><strong>Level-II · Selective Proxy Distillation (SPD).</strong> A proxy is considered a reliable candidate only if it correctly predicts the action class and exhibits higher confidence than the current student. We select the Top-<i>K</i> candidates with the lowest cross-entropy loss and combine feature-level and logit-level distillation. If no proxy satisfies this criterion, we skip distillation entirely for that sample.</p>
+          <p id="inference"><strong>Inference.</strong> At inference, only <span class="keep">π-EGO</span> operates using egocentric RGB input. No teacher network, exocentric stream, or proxy is needed at test time.</p>
         </figcaption>
       </figure>
     </section>
 
     <section class="paper-section" id="analysis">
-      <h2>Why does ProxyDist work?</h2>
+      <h2>Does ProxyDist mitigate the <span class="keep">representational gap</span> and conflicting gradients?</h2>
       <div class="pair diagnostics">
         <figure>
-          <h3><span>Fig. 3</span> A smaller representation gap</h3>
+          <h3><span>Fig. 3</span> Teacher vs Proxy Centered Kernel Alignment scores</h3>
           <a class="enlarge" href="static/images/cka.png" aria-label="Enlarge Figure 3, teacher and proxy CKA">
             <img src="static/images/cka.png" width="978" height="890" loading="lazy" alt="On EgoExo-Fitness, the proxy pairs above the diagonal show higher linear CKA than teacher pairs below it.">
           </a>
-          <figcaption>The lower triangle compares <strong>teachers</strong> and the upper triangle compares their <strong>proxies</strong>. Lighter cells indicate higher CKA, showing that the proxies learn more similar representations.</figcaption>
+          <figcaption>The lower triangle displays teacher-pair similarities and the upper displays proxy-pair similarities on EgoExo-Fitness. The substantially higher pairwise CKA among proxies than among teachers confirms that Level-I proxy learning projects heterogeneous teacher representations into a homogeneous egocentric proxy space, directly <strong>alleviating the representational gap</strong> that impedes naive multi-teacher distillation.</figcaption>
         </figure>
         <figure>
-          <h3><span>Fig. 4</span> Fewer gradient conflicts</h3>
+          <h3><span>Fig. 4</span> Gradient Conflict Rate across distillation strategies</h3>
           <a class="enlarge" href="static/images/gradient-conflict.png" aria-label="Enlarge Figure 4, gradient conflict rates">
             <img src="static/images/gradient-conflict.png" width="1068" height="890" loading="lazy" alt="Gradient conflict rates over 15 epochs for direct multi-teacher distillation, all proxies and selective proxy distillation with top 3 and top 1.">
           </a>
-          <figcaption>With <strong>selective proxy distillation</strong> (purple and green), the distillation gradient opposes the classification gradient less often than with direct multi-teacher distillation (gray).</figcaption>
+          <figcaption>The gradient conflict rate is defined as the fraction of distillation gradients that oppose the classification gradient. Direct multi-teacher distillation exhibits severe gradient interference. Distilling from all proxies simultaneously reduces the conflict rate. <strong>SPD further suppresses conflicts</strong> by routing supervision exclusively through reliable proxies.</figcaption>
         </figure>
       </div>
     </section>
@@ -158,7 +157,7 @@
       </div>
       <table id="recognition" class="scores">
         <caption>Action recognition · Top-1 accuracy (%) ↑ · Tables 2 &amp; 3</caption>
-        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Multi-Teacher Dist.</th><th scope="col">π-EGO</th></tr></thead>
         <tbody>
           <tr><th scope="row">EgoExo-Fitness</th><td>80.3</td><td>81.5</td><td>84.7</td></tr>
           <tr><th scope="row">Assembly101</th><td>47.6</td><td>48.2</td><td>50.7</td></tr>
@@ -167,8 +166,8 @@
         </tbody>
       </table>
       <table id="retrieval" class="scores">
-        <caption>Video retrieval · mAP / Recall@1 ↑ · Table 4</caption>
-        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <caption>Video retrieval · mAP / R@1 ↑ · Table 4</caption>
+        <thead><tr><th scope="col">Dataset</th><th scope="col">TimeSformer</th><th scope="col">Multi-Teacher Dist.</th><th scope="col">π-EGO</th></tr></thead>
         <tbody>
           <tr><th scope="row">EgoExo-Fitness</th><td>47.4 / 71.2</td><td>48.6 / 72.0</td><td>54.3 / 74.8</td></tr>
           <tr><th scope="row">Assembly101</th><td>22.6 / 41.0</td><td>22.8 / 41.3</td><td>25.3 / 42.4</td></tr>
@@ -177,7 +176,7 @@
       </table>
       <table id="segmentation" class="scores">
         <caption>Temporal action segmentation · Assembly101 ↑ · Table 5</caption>
-        <thead><tr><th scope="col">Metric</th><th scope="col">TimeSformer</th><th scope="col">Direct multi-teacher</th><th scope="col">π-EGO</th></tr></thead>
+        <thead><tr><th scope="col">Metric</th><th scope="col">TimeSformer</th><th scope="col">Multi-Teacher Dist.</th><th scope="col">π-EGO</th></tr></thead>
         <tbody>
           <tr><th scope="row">F1@10</th><td>16.2</td><td>15.3</td><td>19.6</td></tr>
           <tr><th scope="row">F1@25</th><td>14.1</td><td>13.2</td><td>16.9</td></tr>
