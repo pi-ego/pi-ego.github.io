@@ -1,16 +1,11 @@
-// Set this to a public URL or a relative path like "static/pdfs/pi-ego.pdf".
+// Optional override for the arXiv link in index.html, e.g. "static/pdfs/pi-ego.pdf".
 const paperUrl = "";
 
 if (paperUrl.trim()) {
   const link = document.getElementById("paper-link");
   link.href = paperUrl.trim();
-  link.removeAttribute("aria-disabled");
-  link.removeAttribute("title");
   if (/\.pdf$/i.test(new URL(link.href).pathname)) {
-    const meta = document.createElement("meta");
-    meta.name = "citation_pdf_url";
-    meta.content = link.href;
-    document.head.append(meta);
+    document.querySelector('meta[name="citation_pdf_url"]').content = link.href;
   }
 }
 

@@ -16,13 +16,9 @@ No build or dependency installation is required. Figures, styles and fonts are l
 
 ## Update the paper link
 
-Set `paperUrl` at the top of [static/js/site.js](static/js/site.js). The button stays disabled while this value is empty. Use a public URL, or add a PDF to `static/pdfs/` and supply its relative path.
+The Paper button in [index.html](index.html) links to the latest arXiv abstract, even when JavaScript is disabled. The `citation_pdf_url` metadata points to the corresponding PDF.
 
-```js
-const paperUrl = "static/pdfs/pi-ego.pdf";
-```
-
-A PDF link also sets the page's citation PDF metadata. No paper PDF is included in this repository.
+To override the button destination, set `paperUrl` at the top of [static/js/site.js](static/js/site.js). A link ending in `.pdf` also overrides `citation_pdf_url`. Leave `paperUrl` empty to use arXiv.
 
 ## Maintain the page
 
